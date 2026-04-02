@@ -42,7 +42,6 @@
       color: var(--dark);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
-      cursor: none;
       font-size:1rem;
     }
     ::-webkit-scrollbar { width: 3px; }
@@ -50,10 +49,15 @@
     ::-webkit-scrollbar-thumb { background: var(--teal); }
 
     /* ── CURSOR ── */
-    #cur { width:10px; height:10px; background:var(--teal); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s; }
-    #cur2 { width:34px; height:34px; border:1.5px solid var(--teal); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; }
-    body.hovering #cur { width:16px; height:16px; background:var(--gold); }
-    body.hovering #cur2 { width:48px; height:48px; opacity:.5; }
+    /* cursor — desktop only */
+    #cur, #cur2 { display:none; }
+    @media(pointer: fine) {
+      #cur { display:block; width:10px; height:10px; background:var(--teal); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s; }
+      #cur2 { display:block; width:34px; height:34px; border:1.5px solid var(--teal); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; }
+      body.hovering #cur { width:16px; height:16px; background:var(--gold); }
+      body.hovering #cur2 { width:48px; height:48px; opacity:.5; }
+      body { cursor:none; }
+    }
 
     /* ── NAV ── */
     nav {
