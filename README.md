@@ -2,6 +2,13 @@
 
 A premium, production-ready dental surgery website built for client sales. Designed to impress and convert.
 
+## Live Preview
+
+| | Link |
+|---|---|
+| **Live Site** | [Add your Netlify URL here](https://your-site.netlify.app) |
+| **Local** | http://localhost:3000 |
+
 ## Pages
 
 | Page | Description |
